@@ -1,0 +1,13 @@
+pandas
+numpy
+pdfplumber
+pytesseract
+pdf2image
+Pillow
+prefect
+prefect-sqlalchemy
+prefect-email
+python-dotenv
+schedule
+mysql-connector-python 
+sqlalchemy

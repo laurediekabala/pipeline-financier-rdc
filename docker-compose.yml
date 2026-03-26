@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # Service MySQL (optionnel - si vous voulez le DB dans Docker)
+  mysql:
+    image: mysql:8.0
+    container_name: pipeline_finance_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: finance_db
+      MYSQL_USER: lauredie
+      MYSQL_PASSWORD: lauredie
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - finance_network
+
+  # Service Prefect Server (optionnel)
+  prefect_server:
+    image: prefecthq/prefect:3-latest
+    container_name: prefect_server
+    command: prefect server start
+    ports:
+      - "4200:4200"
+    volumes:
+      - prefect_storage:/root/.prefect
+    networks:
+      - finance_network
+    depends_on:
+      - mysql
+
+  # Service Pipeline Finance
+  pipeline:
+    build: .
+    container_name: pipeline_finance
+    environment:
+      # Configuration Base de Données
+      DB_USERNAME: lauredie
+      DB_PASSWORD: lauredie
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: finance_db
+      
+      # Configuration Email Gmail
+      GMAIL_EMAIL: ${GMAIL_EMAIL}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD}
+      NOTIFY_EMAIL: ${NOTIFY_EMAIL}
+      
+      # Configuration Prefect
+      PREFECT_API_URL: http://prefect_server:4200/api
+      DO_NOT_TRACK: 1
+    
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    
+    networks:
+      - finance_network
+    
+    depends_on:
+      - mysql
+      - prefect_server
+    
+    # Redémarrer automatiquement si le conteneur s'arrête
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  prefect_storage:
+
+networks:
+  finance_network:
+    driver: bridge

@@ -1,0 +1,23 @@
+# Configuration Prefect pour le pipeline financier
+
+# Définition du projet
+name: pipeline-finance
+prefect-version: 3.0.0
+
+# Configuration de la source
+build:
+  - prefect.runtime.build_docker_image
+
+# Déploiements
+deployments:
+  - name: pipeline-finance-deployment
+    entrypoint: main.py:main_flow
+    description: "Pipeline de traitement des données financières - Exécution toutes les 10 minutes"
+    work_pool:
+      name: default-agent-pool
+    schedule:
+      cron: "*/10 * * * *"  # Toutes les 10 minutes
+    tags:
+      - finance
+      - production
+    parameters: {}

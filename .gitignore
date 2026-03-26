@@ -1,0 +1,323 @@
+# .gitignore - Fichiers à exclure du contrôle de version Git
+
+# ========================================
+# 🔐 FICHIERS DE CONFIGURATION SENSIBLES
+# ========================================
+
+# Variables d'environnement
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Fichiers de configuration système
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/settings.json
+.idea/
+*.iml
+
+# ========================================
+# 🐍 PYTHON - ENVIRONNEMENT VIRTUEL
+# ========================================
+
+# Environnement virtuel
+.env/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ========================================
+# 🐍 PYTHON - FICHIERS COMPILÉS
+# ========================================
+
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+.egg-info/
+*.egg
+*.whl
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ========================================
+# 📊 JUPYTER & NOTEBOOKS
+# ========================================
+
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+*.nbconvert.exts
+
+# ========================================
+# 🧪 TESTING & COVERAGE
+# ========================================
+
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# ========================================
+# 📝 LOGS & DONNÉES TEMPORAIRES
+# ========================================
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Prefect
+.prefect/
+prefect-runs/
+flow_runs/
+
+# Données temporaires
+*.tmp
+temp/
+tmp/
+temporary/
+
+# ========================================
+# 🐳 DOCKER
+# ========================================
+
+# Volumes Docker
+mysql_data/
+prefect_storage/
+docker-compose.override.yml
+
+# ========================================
+# 💾 BASE DE DONNÉES
+# ========================================
+
+# Fichiers de base de données
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ========================================
+# 📁 RÉPERTOIRES DE DONNÉES
+# ========================================
+
+# Données volumineuses (garder les fichiers de test légers)
+data/output/
+data/processed/
+data/raw/
+
+# Ne pas ignorer complètement data/ car il contient les PDFs
+# Mais ignorer les fichiers générés
+data/**/*.csv
+data/**/*.json
+data/**/*.xlsx
+data/**/*.xls
+
+# ========================================
+# 🔧 IDE & EDITEURS
+# ========================================
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Vim
+.vim
+.swp
+.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ========================================
+# 🖥️ SYSTÈME D'EXPLOITATION
+# ========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+
+# ========================================
+# 📦 DÉPENDANCES LOCALES
+# ========================================
+
+node_modules/
+.npm
+package-lock.json
+yarn.lock
+
+# ========================================
+# 📄 FICHIERS DE SORTIE
+# ========================================
+
+# Rapports et rapports
+*.pdf
+reports/
+*.html
+!README.md
+
+# ========================================
+# 🔐 SECRETS & CLÉS
+# ========================================
+
+# Clés API et secrets
+secrets/
+.secrets
+*.pem
+*.key
+*.pub
+private_key*
+public_key*
+
+# Certificats
+*.crt
+*.cert
+*.pfx
+*.p12
+
+# ========================================
+# 📱 SAUVEGARDE & ARCHIVES
+# ========================================
+
+# Fichiers compressés
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tar.bz2
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+*.old
+
+# ========================================
+# 📊 DONNÉES SENSIBLES
+# ========================================
+
+# Export de données
+exports/
+backups/
+*.dump
+*.sql
+database_backup/
+
+# ========================================
+# 🚀 SPÉCIFIQUE AU PROJET
+# ========================================
+
+# Fichiers temporaires du scheduler
+scheduler_logs/
+scheduler_data/
+
+# Fichiers de cache Prefect
+.prefect/
+prefect_storage/
+
+# Fichiers générés par les scripts
+generated/
+output/
+results/
+
+# ========================================
+# 📌 EXCEPTIONS (à INCLURE)
+# ========================================
+
+# Garder les fichiers importants même s'ils matchent les patterns ci-dessus
+!.gitkeep
+!data/.gitkeep
+!data/AgroBiz_RDC.pdf
+!data/Airtel_RDC.pdf
+!data/Banque_Centrale_du_Congo.pdf
+!data/BGFI_Bank_RDC.pdf
+!data/Bracongo_SA.pdf
+!data/Brasserie_Simba.pdf
+!data/Cimenterie_de_Lukala.pdf
+!data/Congo_Airways.pdf
+!data/Equity_BCDC.pdf
+!data/Gecamines_SA.pdf
+!data/Kamoa_Copper_SA.pdf
+!data/Marsavco_SA.pdf
+!data/Mining_Company_Katanga.pdf
+!data/Pharma_Congo.pdf
+!data/Rawbank_SA.pdf
+!data/Regideso_SA.pdf
+!data/SNEL_*.pdf
+!data/Société_Minière_de_Kolwezi.pdf
+!data/Transport_Congo_Logistique.pdf
+!data/Vodacom_Congo.pdf
+
+# Garder les fichiers de documentation
+!README.md
+!DOCKER.md
+!DEPLOYMENT.md
+!EMAIL_SETUP.md
+!requirements.txt
+!Dockerfile
+!docker-compose.yml
+!.env.docker
+!.env.example
